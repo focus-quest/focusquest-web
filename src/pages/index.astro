@@ -3,8 +3,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { SHOW_APP_STORE_LINK, APP_STORE_HREF } from '../consts';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
-// App Store preview panels (public/screenshots/*.webp — 828×1792).
-// Panel 01 leads the hero; panels 02–08 become alternating feature rows.
+// App Store preview panels (public/screenshots/*.webp — 828×1800, made
+// from the 1.2 App Store screenshots).
+// Panel 01 leads the hero; panels 02–09 become alternating feature rows.
 // Each panel already carries its own baked-in headline + subhead, so the
 // `eyebrow`/`title`/`body` here ADD concrete detail rather than repeat it.
 const features = [
@@ -16,46 +17,53 @@ const features = [
     body: 'Every day brings a fresh set of quests — quick 10-minute errands, classic 25-minute Pomodoros, or epic multi-session campaigns. Each pays out XP and gold scaled to the effort.',
   },
   {
-    src: '03-timer.webp',
-    alt: 'Every focused minute moves you forward — the hero journeys through a snowy biome as the timer runs.',
-    eyebrow: 'The session',
-    title: 'Start it, then forget it',
-    body: 'Once a quest begins there’s nothing to fiddle with. Your hero walks the landscape on their own while the timer runs — so you can put the phone down and do the actual work.',
+    src: '03-block-apps.webp',
+    alt: 'Blocks your apps while you focus — distracting apps stay locked until the quest is done.',
+    eyebrow: 'App blocking',
+    title: 'Your distractions stay locked',
+    body: 'Pick the apps that pull you away and turn on blocking for a quest. They stay locked while you focus and open again on breaks. It runs on Apple’s Screen Time, and the apps you pick never leave your iPhone.',
   },
   {
-    src: '04-finished-quest.webp',
-    alt: 'Finish focused and earn XP, gold and gear — a Quest Complete rewards screen.',
+    src: '04-rewards.webp',
+    alt: 'Finish a session, earn XP, gold and gear — a Quest Complete rewards screen.',
     eyebrow: 'Rewards',
-    title: 'Concentration that compounds',
-    body: 'Finish a session and you’re paid in XP, gold, and the occasional piece of gear. Bank the win, then line up another quest or head back to the tavern.',
+    title: 'The longer you focus, the bigger the loot',
+    body: 'Every finished session pays out XP and gold. Longer quests can drop armor, and quests of an hour or more always roll for a new piece. Skip a day or abandon a session and you keep everything you’ve already earned.',
   },
   {
-    src: '05-character-tab.webp',
-    alt: 'Level up a hero that grows with you — a character screen with collectible armor and stats.',
+    src: '05-heroes.webp',
+    alt: 'Go from rags to legendary armor — a character screen with equipped armor and five classes.',
     eyebrow: 'Your hero',
-    title: 'Spend what you earn',
-    body: 'Turn gold into armor and equipment, level up your adventurer, and switch between classes. The more you focus, the stronger your character gets.',
+    title: '600+ armor pieces to collect',
+    body: 'Five classes, ten armor tiers, and six colours of every piece. Work your way from Drifter’s Rags to Tier 10, track every find in the Guild Codex, and level up with no level cap.',
   },
   {
-    src: '06-activity.webp',
+    src: '06-streak.webp',
     alt: "Build a streak you won't want to break — an activity dashboard with focus history and focus-type breakdown.",
     eyebrow: 'Your progress',
     title: 'The receipts on your focus',
     body: 'A contribution-style heatmap, running streaks, guild achievements, and a breakdown of where your hours actually go — study, code, design, writing. Momentum you can see.',
   },
   {
-    src: '07-group-quest.webp',
-    alt: 'Focus together with friends — a real-time group quest with several heroes in a desert biome.',
+    src: '07-friends.webp',
+    alt: 'Invite friends to a study session — a real-time group quest with several heroes in a desert biome.',
     eyebrow: 'Guild quests',
     title: 'Focus is better with a party',
-    body: 'Start a guild quest and focus alongside friends in real time — everyone’s hero shares the same journey. A little accountability that keeps you all honest, never at the cost of a friend’s progress.',
+    body: 'Invite friends to a group quest and focus at the same time — everyone’s hero shares the same journey. A little accountability that keeps you all honest, never at the cost of a friend’s progress.',
   },
   {
-    src: '08-soundscape.webp',
-    alt: 'Calming worlds made for deep work — a pixel-art biome with an ambient soundscape picker.',
+    src: '08-worlds.webp',
+    alt: 'Focus sounds for every world — a pixel-art biome with an ambient soundscape picker.',
     eyebrow: 'Atmosphere',
     title: 'Pick a world to disappear into',
     body: 'Five hand-drawn pixel-art biomes, each with its own ambient soundscape — from a cursed forest to haunted ruins. Calm, looping, and built to fade into the background.',
+  },
+  {
+    src: '09-lock-screen.webp',
+    alt: 'Your timer on your lock screen — a quest Live Activity on the iPhone Lock Screen.',
+    eyebrow: 'Lock Screen',
+    title: 'Check the time without unlocking',
+    body: 'Your quest timer sits on the Lock Screen and in the Dynamic Island, so you can see how long is left without opening your phone — and getting pulled into something else.',
   },
 ];
 ---
@@ -64,7 +72,7 @@ const features = [
     <div class="hero-copy">
       <div class="hero-eyebrow"><span class="pip"></span> A focus app for adventurers</div>
       <h1 class="hero-title">Turn focus sessions into quests.</h1>
-      <p class="hero-lede">FocusQuest is a pixel-art productivity RPG for iOS. Pick a quest, choose your biome, and let your character journey across scrolling landscapes while you work. Earn XP, gold, and armor — never at the cost of a friend's progress.</p>
+      <p class="hero-lede">FocusQuest is a Pomodoro focus timer that plays like a pixel-art RPG. Pick a quest, block the apps that distract you, and your hero adventures across scrolling worlds while you study or work. Finish and earn XP, gold, and armor from over 600 pieces to collect.</p>
       <div class="hero-cta">
         {SHOW_APP_STORE_LINK && (
           <a class="btn-primary" href={APP_STORE_HREF}>
@@ -77,14 +85,14 @@ const features = [
     </div>
     <div class="hero-visual">
       <div class="hero-cluster">
-        <img class="hc hc-back hc-back-l" src={`${base}screenshots/02-quest-board.webp`} alt="" aria-hidden="true" width="828" height="1792" decoding="async" />
-        <img class="hc hc-back hc-back-r" src={`${base}screenshots/03-timer.webp`} alt="" aria-hidden="true" width="828" height="1792" decoding="async" />
+        <img class="hc hc-back hc-back-l" src={`${base}screenshots/02-quest-board.webp`} alt="" aria-hidden="true" width="828" height="1800" decoding="async" />
+        <img class="hc hc-back hc-back-r" src={`${base}screenshots/03-block-apps.webp`} alt="" aria-hidden="true" width="828" height="1800" decoding="async" />
         <img
           class="hc hc-front"
           src={`${base}screenshots/01-hero.webp`}
-          alt="Your focus timer is now an adventure — a hero quests across a pixel-art forest while you work."
+          alt="Your focus timer is now an adventure — start a timer and your hero quests while you study or work."
           width="828"
-          height="1792"
+          height="1800"
           fetchpriority="high"
           decoding="async"
         />
@@ -105,7 +113,7 @@ const features = [
             src={`${base}screenshots/${f.src}`}
             alt={f.alt}
             width="828"
-            height="1792"
+            height="1800"
             loading="lazy"
             decoding="async"
           />
