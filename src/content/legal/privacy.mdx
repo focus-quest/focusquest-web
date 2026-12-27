@@ -1,8 +1,8 @@
 ---
 title: "Privacy Policy"
 description: "How FocusQuest handles your data."
-effectiveDate: 2026-04-27
-lastUpdated: 2026-04-27
+effectiveDate: 2026-12-27
+lastUpdated: 2026-12-27
 ---
 
 This Privacy Policy explains how FocusQuest ("the App") collects, uses, and shares information when you use the App on your iOS device. FocusQuest is operated by **Kaumon Aung** ("we", "us", "our"), an individual developer based in Berlin, Germany. The App is available worldwide on the iOS App Store, with most users located in the United States.
@@ -14,8 +14,9 @@ For the purposes of the EU General Data Protection Regulation (GDPR), we are the
 ## At a glance
 
 - We collect the minimum data needed to run the App: an account identifier and email from Apple Sign In, plus your in-game progress and social activity.
-- We **do not** sell your data, share it for advertising, or use any analytics, tracking, crash-reporting, or AI services.
-- We use four service providers to operate the App: **Apple** (sign-in, payments, push delivery), **Clerk** (authentication), **Convex** (database/backend), and **RevenueCat** (subscriptions).
+- We **do not** sell your data, share it for advertising, or use any tracking, crash-reporting, or AI services.
+- We measure **which onboarding screens people reach**, anonymously, so we can fix the ones where people get stuck. Nothing after onboarding is measured. See §1.5.
+- We use five service providers to operate the App: **Apple** (sign-in, payments, push delivery), **Clerk** (authentication), **Convex** (database/backend), **RevenueCat** (subscriptions), and **PostHog** (anonymous onboarding statistics).
 - You can delete your account and all associated data from inside the App at any time (Settings → Delete Account).
 - If you are in the EEA, UK, or Switzerland, you have the rights described in §7.3 below.
 
@@ -62,7 +63,18 @@ The following is stored locally and never sent to our servers:
 - Authentication tokens (in the iOS Keychain via SecureStore)
 - Your device locale (read from iOS, used to choose the App's language)
 
-### 1.5 Categories of personal information (for California residents)
+### 1.5 Anonymous onboarding statistics
+
+While you go through onboarding for the first time, the App tells our analytics provider, PostHog:
+
+- Which onboarding screens you reached, and whether you finished
+- Whether you opened the Gold offer, and whether you subscribed or restored a purchase there
+- Whether you signed in to an existing account instead
+- Your app version, iOS version, device type (such as "Mobile"), screen size, and language
+
+These events carry a random ID that is created when the App starts and is gone when it closes. It is never stored on your device and never linked to your account, email, name, or username. Your IP address is necessarily visible when the App connects to PostHog; we do not store it with the events or use it to work out your location. Once you have finished onboarding, nothing more is sent.
+
+### 1.6 Categories of personal information (for California residents)
 
 Under the California Consumer Privacy Act (CCPA/CPRA), the personal information described above falls into these statutory categories:
 
@@ -70,7 +82,7 @@ Under the California Consumer Privacy Act (CCPA/CPRA), the personal information 
 | --- | --- |
 | **Identifiers** | Email address, name (optional), Clerk user ID, RevenueCat user ID, username, push notification token |
 | **Commercial information** | Purchase receipts, subscription status, in-app purchase history |
-| **Internet or network activity** | Quest completion history, friends list, group quest participation, last-active timestamp |
+| **Internet or network activity** | Quest completion history, friends list, group quest participation, last-active timestamp, onboarding screens reached (anonymous) |
 | **Geolocation data** | Timezone only (country-coarse). We do not collect precise location. |
 
 We do not collect any other CCPA categories — no biometric, sensory, professional, education, financial-account, or sensitive personal information as defined by the CCPA.
@@ -81,7 +93,7 @@ We do not collect any other CCPA categories — no biometric, sensory, professio
 
 We have deliberately built FocusQuest without:
 
-- **No analytics SDK** — no Mixpanel, Amplitude, PostHog, Firebase Analytics, Sentry, or similar
+- **No analytics beyond onboarding** — the anonymous statistics in §1.5 are all we measure, with no session recording and no profile of you
 - **No crash reporting** beyond Apple's default operating-system crash logs, which are governed by Apple's privacy policy rather than ours
 - **No advertising or third-party tracking** of any kind
 - **No AI or machine-learning** processing of your data
@@ -97,6 +109,7 @@ We use the information we collect to:
 - Operate social features (friends list, group quests, online status)
 - Process subscriptions (validate receipts, grant Pro Membership benefits)
 - Deliver push notifications you've opted into (quest reminders, friend and guild activity)
+- See where people get stuck in onboarding, so we can improve it
 - Detect and prevent abuse, fraud, or security incidents
 - Comply with legal obligations (responding to lawful requests; tax and accounting records for purchases)
 
@@ -111,13 +124,14 @@ For users in the EEA, UK, or Switzerland, we rely on the following legal bases u
 | Providing the App, social features, and subscriptions | Performance of a contract — Art. 6(1)(b) |
 | Push notifications | Your consent — Art. 6(1)(a). You can withdraw at any time in iOS Settings or by disabling notifications in-app. |
 | Security and abuse prevention | Legitimate interests — Art. 6(1)(f) |
+| Anonymous onboarding statistics | Legitimate interests — Art. 6(1)(f) (improving onboarding) |
 | Tax and accounting records, responding to legal requests | Legal obligation — Art. 6(1)(c) |
 
 ---
 
 ## 4. Service providers we share data with
 
-We use four service providers to run the App. Each receives only the minimum data needed to perform its role and is contractually bound to protect it.
+We use five service providers to run the App. Each receives only the minimum data needed to perform its role and is contractually bound to protect it.
 
 | Provider | What they receive | Purpose | Privacy policy |
 | --- | --- | --- | --- |
@@ -125,6 +139,7 @@ We use four service providers to run the App. Each receives only the minimum dat
 | **Clerk** | Email, name (if shared), session metadata | Authentication and session management | [clerk.com/privacy](https://clerk.com/privacy) |
 | **Convex** | All in-app account data (profile, quests, friends, group quests, push tokens) | Application backend and database | [convex.dev/legal/privacy](https://www.convex.dev/legal/privacy) |
 | **RevenueCat** | RevenueCat user ID, purchase receipts, subscription state | Subscription and in-app purchase orchestration | [revenuecat.com/privacy](https://www.revenuecat.com/privacy) |
+| **PostHog** | Anonymous onboarding events (see §1.5) | Finding where people get stuck in onboarding | [posthog.com/privacy](https://posthog.com/privacy) |
 
 We may also disclose information where required by law, in response to a valid legal request, or where strictly necessary to protect the rights, safety, or property of users or the public.
 
@@ -140,7 +155,7 @@ We have not sold or shared personal information of any user, including any user 
 
 ## 6. International data transfers
 
-Our service providers (Clerk, Convex, RevenueCat) are based in the United States and process your data there. When we transfer personal data of users in the EEA, UK, or Switzerland to the United States, we rely on **Standard Contractual Clauses** approved by the European Commission, supplemented by the technical and organizational safeguards each provider maintains. You can request a copy of the relevant clauses by contacting us at the email address above.
+Our service providers (Clerk, Convex, RevenueCat) are based in the United States and process your data there. When we transfer personal data of users in the EEA, UK, or Switzerland to the United States, we rely on **Standard Contractual Clauses** approved by the European Commission, supplemented by the technical and organizational safeguards each provider maintains. Onboarding statistics are stored by PostHog on servers in the European Union. You can request a copy of the relevant clauses by contacting us at the email address above.
 
 ---
 
@@ -211,6 +226,7 @@ If you cannot access the in-app flow, email us at **support@focus-quest.app** an
 - **Account data** (profile, character, progress, friends, quest history): retained while your account exists and deleted when you delete your account.
 - **Purchase receipts**: retained as required by German tax and accounting law (typically 10 years for billing records, in accordance with §147 AO). Receipts are minimised to the data we are legally required to keep.
 - **Push notification tokens**: deleted when you disable notifications or delete your account.
+- **Anonymous onboarding statistics**: kept for up to one year. They are not linked to your account, so we cannot look up or delete the events of one person.
 - **Locally stored data on your device**: removed when you uninstall the App.
 
 ---
