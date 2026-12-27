@@ -11,7 +11,7 @@ lastUpdated: 2026-12-09
 FocusQuest is a Pomodoro focus timer that plays like a pixel-art RPG, for iOS. Each focus session is a quest: pick how long you want to work, choose your biome, and your character journeys across a scrolling landscape while you focus. You can block distracting apps for the length of the quest. Finish it and you earn XP, gold, and sometimes a new piece of armor.
 
 **Who built it?**
-FocusQuest is built by a solo developer in Berlin. There are no analytics, ads, AI processing, or third-party trackers — see the [Privacy Policy](../privacy/) for the full picture.
+FocusQuest is built by a solo developer in Berlin. There are no ads, AI processing, or third-party trackers, and the only statistics are anonymous ones about onboarding — see the [Privacy Policy](../privacy/) for the full picture.
 
 **What devices does it work on?**
 FocusQuest is on iOS, available on the App Store.
@@ -70,7 +70,7 @@ Sign in with the same Apple ID you used to purchase. Your subscription is tied t
 ## Privacy & social
 
 **What data does FocusQuest collect?**
-The minimum required to run the app: your Sign in with Apple email, your character, your quest history, your friends list, and your subscription status. No analytics, no advertising, no tracking, no AI processing. Full breakdown in the [Privacy Policy](../privacy/).
+The minimum required to run the app: your Sign in with Apple email, your character, your quest history, your friends list, and your subscription status. No advertising, no tracking, no AI processing. During onboarding we also count, anonymously, which screens people reach. Full breakdown in the [Privacy Policy](../privacy/).
 
 **Can other people see my activity?**
 Friends and group-quest participants see your character, username, and quest activity. Nothing is exposed publicly — there is no global leaderboard or public feed.
